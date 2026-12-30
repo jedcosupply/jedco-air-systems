@@ -10,8 +10,8 @@ This repository is public. Never commit secrets, internal hostnames, account IDs
 - Social preview image: `npm install`, then `node generate-og.js`. It writes `og-image.png` at 1200x630 using Puppeteer. Commit the PNG; `node_modules/` stays ignored.
 
 ## Deploy
-- Cloudflare serves the site from the repo root on push to `main` (the history shows Cloudflare Pages; there is no deploy config in the repo). Confirm in the Cloudflare dashboard before changing anything about deployment.
-- Open PR #1 is a bot-generated Cloudflare Workers config (`wrangler.jsonc`, assets directory `.`). It has been open since April. Merging it switches deploys to Workers and Cloudflare says it will override the build and deploy commands. Do not merge it without the owner's go-ahead.
+- Cloudflare Workers Builds deploys the site from the repo root on every push to `main` (the "Workers Builds: jedco-air-systems" check on each commit). Its settings live in the Cloudflare dashboard; there is no `wrangler.jsonc` in the repo. Confirm there before changing anything about deployment.
+- PR #1, a bot-generated `wrangler.jsonc`, was closed unmerged in December 2026 because deploys already work without it.
 - Everything in the repo root is publicly served, including `DESIGN-SYSTEM.md`, `generate-og.js` and `package.json`. Do not add files there that should not be public.
 - Netlify is no longer used. Netlify Forms appeared in an early commit and was replaced.
 
